@@ -1,5 +1,7 @@
 # xhs-iphone-collector
 
+[中文说明](README.zh-CN.md)
+
 Drive the **Xiaohongshu (小红书) iOS app** on a real iPhone through
 **Appium + WebDriverAgent**, collect data from the app UI itself, with
 human-like interaction (randomized pauses, eased swipes, varied press time).
