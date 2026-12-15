@@ -1,0 +1,3 @@
+# macOS only: Vision OCR + screenshots
+pyobjc-framework-Vision>=10
+pyobjc-framework-Quartz>=10
