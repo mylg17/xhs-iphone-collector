@@ -17,6 +17,12 @@ English: [README.md](README.md)
 
 输出为 JSONL，默认写在 `~/xhs-data/` 下（可用 `XHS_DATA_DIR` 改）。
 
+## 截图
+
+| 首页发现流 | 笔记详情 |
+|---|---|
+| ![首页发现流](docs/images/demo-feed.jpg) | ![笔记详情](docs/images/demo-note.jpg) |
+
 ## 本开发机型（实际验证环境）
 
 | 项目 | 版本 / 型号 |
@@ -27,6 +33,8 @@ English: [README.md](README.md)
 | Appium | 4.0.2，`appium-xcuitest-driver` 13.8.6 |
 | 签名 | 付费 Apple Developer 团队；WDA 包名可配置，示例为 `com.example.wda.runner` |
 
+另在 **iPhone 7（iPhone9,1）· iOS 15.8.8** 上调通：iOS 15 需要用 **Xcode 26.2**（Xcode 27 起不再支持调试 iOS 17 以下的设备），并额外安装 iOS 平台组件（`xcodebuild -downloadPlatform iOS`，当时拉到的是 iOS 26.3.1 Simulator）。
+
 已实跑验证的范围：关键词搜索列表、笔记详情（正文、点赞/收藏/评论数）、评论 OCR 采集、博主主页与笔记列表、首页推荐流。
 `hot`（热点入口）代码已实现但未实测。
 
@@ -34,7 +42,7 @@ English: [README.md](README.md)
 
 | 设备 / 系统 | 是否适用 | 说明 |
 |---|---|---|
-| iPhone 6s 及以后，iOS 15–18 | 适用 | iOS 16+ 必须开启开发者模式；Xcode 26/27 官方只支持调试 iOS 15 及以上的设备 |
+| iPhone 6s 及以后，iOS 15–18 | 适用 | iOS 16+ 必须开启开发者模式；iOS 15–16 设备需用 Xcode 26（Xcode 27 只调试 iOS 17+）；已在 iPhone 7 / iOS 15.8.8 上实测 |
 | iPhone 11 及以后，iOS 26 | 适用 | 同一套 WDA 方案 |
 | iPhone XR / XS / XS Max | 适用（WDA） | 机型停在 iOS 18；面向 iOS 26 的工具用不了 |
 | iPad（iPadOS 15+） | 部分适用 | XCUITest 支持，但小红书平板布局不同，需要重新核对元素与坐标 |
@@ -81,6 +89,7 @@ Mac                                                   iPhone
 ## 环境要求
 
 - 一台装有完整 **Xcode** 的 Mac（Apple 芯片或带 T2 芯片的 Intel Mac），约 25 GB 可用磁盘
+  - 手机是 iOS 17+：用 Xcode 26 或 27 均可；手机是 iOS 15–16：必须用 Xcode 26（可用 `DEVELOPER_DIR` 指定）
 - 一台 **iOS 15 及以上** 的实体 iPhone，USB 连接
 - 一个 Apple 开发者团队（免费 Personal Team 也可以，但证书 7 天过期）
 - Appium + `appium-xcuitest-driver`

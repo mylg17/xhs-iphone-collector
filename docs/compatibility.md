@@ -8,6 +8,17 @@
 - Xiaohongshu iOS app (winter 2026 version)
 - Paid Apple Developer team (WDA signed for ~1 year)
 
+Also verified configuration:
+
+- iPhone 7 (iPhone9,1), iOS 15.8.8
+- macOS 26.6.2, Xcode 26.2 (17C52) with the iOS 26.3.1 Simulator platform component
+- Appium 4.0.2, appium-xcuitest-driver 13.8.6
+
+Note: Xcode 27 only supports on-device debugging on iOS 17 and later, while
+Xcode 26 supports iOS 15 and later. Keep an Xcode 26 copy (`Xcode26.app`) when
+you need iOS 15/16 devices and point `DEVELOPER_DIR` at it for the Appium
+server / `scripts/build_wda.sh`.
+
 ## Other iPhones / iOS versions
 
 | Device / OS | Works? | Notes |

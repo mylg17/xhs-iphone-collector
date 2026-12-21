@@ -20,6 +20,12 @@ the tool talks raw WebDriver HTTP so the Python side has almost no dependencies.
 
 Output is JSONL under `~/xhs-data/` (override with `XHS_DATA_DIR`).
 
+## Screenshots
+
+| Discovery feed | Note detail |
+|---|---|
+| ![feed](docs/images/demo-feed.jpg) | ![note detail](docs/images/demo-note.jpg) |
+
 ## Tested development setup
 
 | Item | Version / model |
@@ -30,6 +36,11 @@ Output is JSONL under `~/xhs-data/` (override with `XHS_DATA_DIR`).
 | Appium | 4.0.2, `appium-xcuitest-driver` 13.8.6 |
 | Signing | Paid Apple Developer team; WDA bundle id configurable (example `com.example.wda.runner`) |
 
+Also verified on **iPhone 7 (`iPhone9,1`) · iOS 15.8.8**: iOS 15 requires
+**Xcode 26.2** (Xcode 27 no longer supports debugging devices below iOS 17)
+plus a downloaded iOS platform component
+(`xcodebuild -downloadPlatform iOS`; it fetched iOS 26.3.1 Simulator).
+
 Live-verified flows: keyword search list, note detail (body + like/collect/comment
 counts), OCR comment capture, author profile + note list, home discovery feed.
 The `hot` entry is implemented but was not exercised live.
@@ -38,7 +49,7 @@ The `hot` entry is implemented but was not exercised live.
 
 | Device / OS | Works? | Notes |
 |---|---|---|
-| iPhone 6s or later, iOS 15–18 | Yes | iOS 16+ requires Developer Mode; Xcode 26/27 officially supports on-device debugging only on iOS 15 and later |
+| iPhone 6s or later, iOS 15–18 | Yes | iOS 16+ requires Developer Mode; iOS 15–16 devices need Xcode 26 (Xcode 27 debugs iOS 17+ only); verified on iPhone 7 / iOS 15.8.8 |
 | iPhone 11 or later, iOS 26 | Yes | Same WDA route |
 | iPhone XR / XS / XS Max | Yes (WDA) | Stuck on iOS 18; iOS 26-only tools won't run |
 | iPad (iPadOS 15+) | Partially | XCUITest supports iPad but the app layout differs; re-check elements and coordinates |
@@ -106,6 +117,7 @@ Layers:
 ## Requirements
 
 - Mac with full **Xcode** (Apple silicon or T2 Mac); ~25 GB free disk
+  - iPhone on iOS 17+: Xcode 26 or 27 both work; iPhone on iOS 15–16: Xcode 26 is required (select it with `DEVELOPER_DIR`)
 - A physical iPhone on **iOS 15+**, USB cable
 - An Apple Developer team (free Personal Team works; certificates expire after 7 days)
 - Appium + `appium-xcuitest-driver`

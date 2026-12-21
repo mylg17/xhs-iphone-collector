@@ -87,7 +87,9 @@ def back():
 
 
 def go_home(max_steps=12):
-    """Dismiss overlays and tap back until the discovery feed is visible."""
+    """Activate the app, dismiss overlays and tap back until the feed shows."""
+    driver.launch()
+    time.sleep(random.uniform(1.5, 2.5))
     for _ in range(max_steps):
         root, _ = source_root()
         labs = labels_of(root)
@@ -239,9 +241,19 @@ def read_comments(max_scrolls=3):
     return comments
 
 
-def read_note():
+def read_note(max_scrolls=3):
+    """Read note detail; on devices where the image fills the screen the body
+    appears only after scrolling down, so scroll until 笔记正文 is in the tree."""
     root, _ = source_root()
-    return parse.parse_note_detail(root)
+    d = parse.parse_note_detail(root)
+    for _ in range(max_scrolls):
+        if d.get("body"):
+            break
+        human.scroll_up(random.uniform(0.45, 0.65))
+        time.sleep(random.uniform(1.3, 2.0))
+        root, _ = source_root()
+        d = parse.parse_note_detail(root)
+    return d
 
 
 def try_open_note(card):
